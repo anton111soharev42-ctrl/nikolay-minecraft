@@ -1,0 +1,49 @@
+:root{--title:"Press Start 2P",monospace;--text:"Handjet",system-ui,sans-serif;--px:3px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#79b4f2}
+body{font:500 24px/1.2 var(--text);color:#fff}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;image-rendering:pixelated}
+
+main{position:fixed;inset:0 0 auto;padding:clamp(12px,4vh,44px) 16px 0;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,3vh,28px);pointer-events:none}
+main button{pointer-events:auto}
+header{position:relative;text-align:center}
+h1{margin:0;font:400 1em/1.25 var(--title);font-size:min(58px,9.6vw,8vh)}
+h1 .over{display:block;font-size:.42em;margin-bottom:.8em;color:#fff;text-shadow:.16em .16em 0 #2b3a4c}
+h1 .name{display:inline-block;color:#dcdcdc;text-transform:uppercase;
+  text-shadow:0 .05em 0 #a5a5a5,0 .1em 0 #8a8a8a,0 .15em 0 #6b6b6b,0 .2em 0 #4c4c4c,
+  .05em .05em 0 #222,-.05em 0 0 #222,.05em 0 0 #222,0 -.05em 0 #222,.05em .25em 0 #222,-.05em .25em 0 #222}
+#splash{margin:1.1em 0 0;font:400 clamp(11px,1.9vh,17px)/1.4 var(--title);color:#ffff3f;text-shadow:2px 2px 0 #3f3f00;transform:rotate(-3deg);animation:pulse .9s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:rotate(-3deg) scale(1.06)}}
+
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button{font:700 23px/1 var(--text);color:#fff;text-shadow:2px 2px 0 #333;padding:12px 16px;min-height:44px;cursor:pointer;
+  background:#6f6f6f;border:2px solid #000;border-radius:0;box-shadow:inset var(--px) var(--px) 0 #aaa,inset calc(var(--px)*-1) calc(var(--px)*-1) 0 #4a4a4a}
+button:hover{background:#6c78b4;box-shadow:inset var(--px) var(--px) 0 #a9b5ee,inset calc(var(--px)*-1) calc(var(--px)*-1) 0 #454f80}
+button:active{box-shadow:inset var(--px) var(--px) 0 #444}
+button:focus-visible{outline:3px solid #ffff3f;outline-offset:2px}
+
+footer{position:fixed;inset:auto 0 0;padding:0 12px max(12px,env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+#hint{display:inline-block;margin:0 0 8px;padding:3px 10px;background:#000a}
+#hotbar{display:flex;width:max-content;margin:0 auto;border:3px solid #000;background:#8b8b8b}
+#hotbar canvas{width:46px;height:46px;padding:5px;border:3px solid;border-color:#373737 #fff #fff #373737;image-rendering:pixelated}
+
+#toast{position:fixed;top:12px;right:12px;width:min(360px,calc(100vw - 24px));display:flex;gap:12px;align-items:center;padding:12px;
+  background:#212121;border:3px solid #555;outline:3px solid #000;pointer-events:none;animation:slide .25s steps(6)}
+#toast[hidden]{display:none}
+#toast canvas{width:40px;height:40px;flex:none;image-rendering:pixelated}
+#toast b{display:block;color:#ffff3f;font-weight:700}
+@keyframes slide{from{transform:translateX(110%)}}
+
+dialog{width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;color:#2c2116;background:#f6ecd0;
+  border:6px solid #6b3f1d;border-radius:0;outline:3px solid #000;box-shadow:inset 0 0 0 4px #dcc998}
+dialog::backdrop{background:#0009}
+dialog h2{outline:none;margin:0 0 14px;font:400 clamp(15px,4.4vw,21px)/1.5 var(--title);color:#3b6e1f}
+dialog p{margin:0 0 14px}
+dialog ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+dialog li{padding-left:26px;position:relative}
+dialog li::before{content:"";position:absolute;left:2px;top:7px;width:13px;height:13px;background:#35cfc6;box-shadow:inset 3px 3px 0 #b5fbf5,inset -3px -3px 0 #16837f}
+dialog form{display:flex;flex-wrap:wrap;gap:8px}
+.nojs{position:fixed;inset:auto 16px 120px;padding:16px;background:#000b}
+
+@media (max-height:520px){#splash{display:none}#hint{display:none}button{min-height:36px;padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){#splash,#toast{animation:none}}

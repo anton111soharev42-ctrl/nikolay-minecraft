@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поздравляем, Николай Таскаев!</title>
+<meta name="description" content="Кубическое поздравление: ломай блоки, ищи алмазы, запускай фейерверки.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23825a3a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2362a83a' d='M0 0h8v3H7v1H6V3H4v1H3V3H1v1H0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1><span class="over">Поздравляем!</span> <span class="name">Николай</span> <span class="name">Таскаев</span></h1>
+    <p id="splash">Сделано из блоков!</p>
+  </header>
+  <nav aria-label="Управление">
+    <button id="bookBtn">Открыть книгу</button>
+    <button id="fwBtn">Фейерверк</button>
+    <button id="nightBtn" aria-pressed="false">Ночь</button>
+    <button id="soundBtn" aria-pressed="true">Звук: вкл</button>
+  </nav>
+</main>
+
+<div id="toast" role="status" hidden>
+  <canvas width="16" height="16" id="toastIcon" aria-hidden="true"></canvas>
+  <div><b id="toastTitle"></b><span id="toastText"></span></div>
+</div>
+
+<footer>
+  <p id="hint">Ломай блоки и найди 5 алмазов</p>
+  <div id="hotbar" role="img" aria-label="Найдено алмазов: 0 из 5"></div>
+</footer>
+
+<dialog id="book" aria-labelledby="bookTitle">
+  <h2 id="bookTitle" tabindex="-1" autofocus>Николай, поздравляем!</h2>
+  <p>Пусть каждый новый день открывается как свежий мир: с хорошим сидом, тёплым солнцем и деревней прямо у спавна.</p>
+  <ul id="wishes"></ul>
+  <p>Строй смело, копай глубоко и не забывай ставить факелы. Ура!</p>
+  <form method="dialog"><button>Закрыть книгу</button></form>
+</dialog>
+
+<dialog id="finale" aria-labelledby="finTitle">
+  <h2 id="finTitle" tabindex="-1" autofocus>Все алмазы найдены!</h2>
+  <p>Николай Таскаев получает редчайшее достижение: <b>«Легенда этого мира»</b>.</p>
+  <p>Награда: бесконечный запас торта и салют до самой границы карты.</p>
+  <form method="dialog"><button value="again">Создать новый мир</button> <button value="stay">Остаться здесь</button></form>
+</dialog>
+
+<noscript><p class="nojs">Николай, поздравляем! Здоровья, удачи и полного сундука алмазов. Чтобы увидеть кубический мир, включите JavaScript.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
